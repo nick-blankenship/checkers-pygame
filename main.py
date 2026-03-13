@@ -51,6 +51,11 @@ def main():
             print(game.winner())
             run = False
 
+        no_moves_winner = game.get_board().winner_by_no_moves(game.turn)
+        if no_moves_winner is not None:
+            print(no_moves_winner)
+            run = False
+
         if move_count >= 100:
             print('Draw')
             run = False

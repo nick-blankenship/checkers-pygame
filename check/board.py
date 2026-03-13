@@ -89,13 +89,29 @@ class Board:
                 else:
                     self.white_left -= 1
 
+    def has_valid_moves(self, color):
+        for piece in self.get_all_pieces(color):
+            if self.get_valid_moves(piece):
+                return True
+        return False
+
     def winner(self):
         if self.black_left <= 0:
             return WHITE
         elif self.white_left <= 0:
             return BLACK
-        
-        return None 
+
+        return None
+
+    def winner_by_no_moves(self, turn):
+        if not self.has_valid_moves(turn):
+            if self.black_left > self.white_left:
+                return BLACK
+            elif self.white_left > self.black_left:
+                return WHITE
+            else:
+                return 'Draw'
+        return None
 
     def get_valid_moves(self, piece):
         moves = {}
